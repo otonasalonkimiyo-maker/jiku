@@ -260,15 +260,31 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(18
   <button class="btn-ghost" onclick="reset()">← 最初からやり直す</button>
 </div>
 
-<!-- ══ STEP 4: 独自フォーム＋LINE ══ -->
+<!-- ══ STEP 4: LINEメイン＋任意メール ══ -->
 <div id="s-line" class="step">
   <div class="brand" style="padding:1.5rem 0 0.5rem">
     <div class="brand-ja" style="font-size:20px">詳細レポートを受け取る</div>
     <div class="brand-line"></div>
   </div>
+
+  <!-- 主導線：公式LINE -->
+  <div style="background:#f2ede6;border:1px solid var(--line);border-radius:12px;padding:1.5rem;margin-bottom:12px;text-align:center;">
+    <div class="lf-title" style="margin-bottom:6px;">① 公式LINEで詳細レポートを受け取る（おすすめ）</div>
+    <div class="lf-desc" style="margin-bottom:16px;">友だち追加後、お名前をお送りください。後から見返せます。</div>
+    <a href="https://line.me/R/ti/p/@931gjwmg" target="_blank" rel="noopener noreferrer"
+      style="display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;background:#06C755;color:#fff;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:0.06em;">
+      <span style="font-size:18px;font-weight:700;line-height:1">L</span>
+      <span>LINEで続きを受け取る（無料）</span>
+    </a>
+    <button type="button" class="btn-session" onclick="showFull()" style="margin-top:10px;">
+      LINE追加済み・今すぐレポートを見る →
+    </button>
+  </div>
+
+  <!-- 副導線：メール登録（任意） -->
   <div class="line-form">
-    <div class="lf-title">① お名前・メールアドレスを登録する</div>
-    <div class="lf-desc">入力後、詳細レポートを表示します（送信先を設定すると自動保存も可能）</div>
+    <div class="lf-title">② メールでも控えを残す（任意）</div>
+    <div class="lf-desc">希望される方のみご入力ください。入力なしでもレポートを表示できます。</div>
     <div class="fgroup">
       <label class="flabel" for="fullname">お名前（フルネーム）</label>
       <input type="text" id="fullname" placeholder="例：山田 花子">
@@ -281,19 +297,13 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(18
       <input type="checkbox" id="priv">
       <span>プライバシーポリシーに同意し、診断レポートの案内を受け取ります。</span>
     </label>
-    <p class="errmsg" id="err2">お名前・正しいメールアドレスを入力し、同意にチェックを入れてください</p>
-    <button class="btn-main" onclick="submitLine()">詳細レポートを見る →</button>
+    <p class="errmsg" id="err2">メールで保存する場合は、お名前・正しいメールアドレス・同意チェックを入力してください</p>
+    <button type="button" class="btn-ghost" onclick="submitLine()" style="margin-top:4px;">
+      メールに保存してレポートを見る →
+    </button>
   </div>
-  <div style="background:#f2ede6;border-radius:10px;padding:1.25rem;margin-bottom:12px;text-align:center;">
-    <div class="lf-title" style="margin-bottom:6px;">② LINEでも詳細レポートを受け取る</div>
-    <div class="lf-desc" style="margin-bottom:16px;">LINE登録後、お名前をお送りください</div>
-    <a href="https://line.me/R/ti/p/@931gjwmg" target="_blank" rel="noopener noreferrer"
-      style="display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;background:#06C755;color:#fff;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:0.06em;">
-      <span style="font-size:18px;font-weight:700;line-height:1">L</span>
-      <span>LINEで詳細レポートを受け取る</span>
-    </a>
-  </div>
-  <button class="btn-ghost" onclick="showStep('s-preview')">← 診断結果に戻る</button>
+
+  <button type="button" class="btn-ghost" onclick="showStep('s-preview')">← 診断結果に戻る</button>
 </div>
 
 <!-- ══ STEP 5: FULL REPORT ══ -->
